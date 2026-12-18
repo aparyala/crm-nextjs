@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '../styles/frappe-tokens.css';
+
+/* frappe-ui puts dark mode on <html data-theme="dark">. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-regular, 420);
+    background-color: var(--surface-base);
+    color: var(--ink-gray-8);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Keyboard focus ring, drawn with outline like frappe-ui (its ADR-0005). */
+  :focus-visible {
+    outline: var(--focus-outline-default);
+    outline-offset: 0;
+  }
+
+  /* Muted while the colour scheme swaps, so surfaces don't cross-fade. */
+  .no-transition,
+  .no-transition * {
+    transition: none !important;
+  }
+}
