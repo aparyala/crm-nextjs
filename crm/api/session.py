@@ -19,6 +19,48 @@ def get_session_role_flags():
 	}
 
 
+@frappe.whitelist(methods=["GET"])
+def get_boot() -> dict:
+	"""Boot data for the Next.js frontend (frontend-next/).
+
+	Does what loading the /crm page does in `crm.www.crm.get_context`, as an API call,
+	because the Next.js app has no Jinja step to put boot data on the page. GET only,
+	like the page load it mirrors: the server layout calls it with just the session
+	cookie, before it has a CSRF token.
+
+	Returns one of:
+	- {"boot": <same dict the Vue app gets as window.*>}
+	- {"redirect": <set password link>} for a user who must set a password first
+	- {"not_permitted": True, "csrf_token": ...} for a logged-in user with no CRM
+	  access, so the "Access Denied" page can still log them out (logout is a POST
+	  and needs the token). Nothing else about the site is sent to them.
+
+	Guests never get here: Frappe refuses non-guest methods for them.
+	"""
+	from frappe.utils.telemetry import capture
+
+	from crm.api import check_app_permission
+	from crm.www.crm import get_boot as build_boot
+	from crm.www.crm import get_set_password_link, will_see_guided_setup
+
+	if not check_app_permission():
+		return {"not_permitted": True, "csrf_token": frappe.sessions.get_csrf_token()}
+
+	link = get_set_password_link()
+	if link:
+		return {"redirect": link}
+
+	if will_see_guided_setup():
+		from crm.demo.api import queue_demo_data
+
+		queue_demo_data()
+		# GET requests are rolled back unless a commit is requested
+		frappe.local.flags.commit = True
+
+	capture("active_site", "crm")
+	return {"boot": build_boot()}
+
+
 USER_FIELDS = [
 	"name",
 	"email",
