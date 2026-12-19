@@ -6,7 +6,7 @@ export function DesktopLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-screen w-screen">
       <AppSidebar />
-      <main className="flex h-full flex-1 flex-col overflow-auto bg-surface-base">{children}</main>
+      <main className="flex h-full flex-1 flex-col overflow-auto bg-background">{children}</main>
     </div>
   )
 }

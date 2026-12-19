@@ -5,10 +5,10 @@ import { initials } from '@/features/users/users'
 import { cn } from '@/lib/utils/cn'
 
 const sizes = {
-  sm: 'size-5 text-2xs',
+  sm: 'size-5 text-[10px]',
   md: 'size-6 text-xs',
   lg: 'size-7 text-sm',
-  xl: 'size-8 text-base',
+  xl: 'size-8 text-sm',
 } as const
 
 /** Round avatar with the user's image, or their initials if there's none (or it fails). */
@@ -29,7 +29,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-surface-gray-2 font-medium text-ink-gray-5',
+        'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-secondary font-medium text-muted-foreground',
         sizes[size],
         className,
       )}

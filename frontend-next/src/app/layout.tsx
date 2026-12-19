@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Pages read the session cookie, so they render per request. Under Cache
             Components that work must sit inside a Suspense boundary; the static
             shell is just this empty page. */}
-        <Suspense fallback={<div className="h-screen bg-surface-base" />}>{children}</Suspense>
+        <Suspense fallback={<div className="h-screen bg-background" />}>{children}</Suspense>
       </body>
     </html>
   )

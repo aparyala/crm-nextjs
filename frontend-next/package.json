@@ -9,8 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest",
-    "test:run": "vitest run",
-    "tokens": "node scripts/generate-tokens.mjs"
+    "test:run": "vitest run"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

@@ -28,7 +28,7 @@ export function AppSidebar() {
   return (
     <aside
       className={cn(
-        'relative flex h-full shrink-0 flex-col border-r border-outline-gray-1 bg-surface-gray-1 p-2 transition-[width] duration-200 ease-in-out',
+        'relative flex h-full shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground p-2 transition-[width] duration-200 ease-in-out',
         collapsed ? 'w-12' : 'w-56',
       )}
       aria-label={__('Main navigation')}
@@ -48,7 +48,7 @@ export function AppSidebar() {
         <button
           type="button"
           onClick={toggle}
-          className="flex h-7 items-center gap-2 rounded-4 px-2 text-sm text-ink-gray-7 hover:bg-surface-gray-2"
+          className="flex h-7 items-center gap-2 rounded-md px-2 text-sm hover:bg-sidebar-accent"
           aria-label={collapsed ? __('Expand sidebar') : __('Collapse sidebar')}
         >
           {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
@@ -72,12 +72,12 @@ function SidebarLink({
   const Icon = item.icon
   const label = __(item.label)
   const className = cn(
-    'flex h-7 shrink-0 items-center gap-2 rounded-4 px-2 text-sm text-ink-gray-8 transition-colors hover:bg-surface-gray-2',
-    active && 'bg-surface-base shadow-sm hover:bg-surface-base',
+    'flex h-7 shrink-0 items-center gap-2 rounded-md px-2 text-sm transition-colors hover:bg-sidebar-accent',
+    active && 'bg-sidebar-accent font-medium text-foreground',
   )
   const content = (
     <>
-      <Icon className="size-4 shrink-0 text-ink-gray-7" />
+      <Icon className="size-4 shrink-0" />
       <span className={cn('truncate', collapsed && 'sr-only')}>{label}</span>
     </>
   )

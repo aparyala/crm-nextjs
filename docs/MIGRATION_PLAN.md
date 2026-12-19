@@ -55,7 +55,7 @@ Playwright specs passing **against a real bench**, and the feature matrix update
 
 ### Phase 2 — Foundation
 - Create `frontend-next/` (Next.js App Router, TS strict, Tailwind, shadcn/ui).
-- Port frappe-ui design tokens into Tailwind config and CSS variables. Light and dark.
+- The app's own theme in `src/styles/theme.css`, light and dark. No frappe-ui (ADR-017).
 - Frappe API client (`src/lib/frappe/`): browser client, server client, error parsing
   (`_server_messages`, `exc_type`), CSRF header, upload with progress, typed method
   wrappers with Zod.

@@ -3,7 +3,7 @@
 import { create } from 'zustand'
 
 /**
- * Light/dark preference, ported from frappe-ui's useColorScheme so both apps share
+ * Light/dark preference. Matches what the Vue app stores, so both apps share
  * it: same localStorage key (`theme`), same `<html data-theme>` attribute, same
  * values (`light` | `dark` | `system`). A user who picked dark in the Vue app gets
  * dark here too.

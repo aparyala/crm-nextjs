@@ -5,28 +5,23 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type { ButtonHTMLAttributes } from 'react'
 import { cn } from '@/lib/utils/cn'
 
-/**
- * Button with frappe-ui's variants and sizes (solid / subtle / outline / ghost;
- * sm / md / lg), styled with the same tokens, so pages look the same as in the
- * Vue app.
- */
+/** The app's button. Variants: solid, subtle, outline, ghost, danger. Sizes: sm, md, lg. */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-4 text-base font-medium transition-colors focus-visible:outline-[var(--focus-outline-default)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        // Class lists copied from frappe-ui 1.0's Button (gray theme, and red for danger).
-        solid: 'bg-surface-gray-10 text-ink-base hover:bg-surface-gray-9 active:bg-surface-gray-8',
-        subtle: 'bg-surface-gray-2 text-ink-gray-8 hover:bg-surface-gray-3 active:bg-surface-gray-4',
+        solid: 'bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80',
+        subtle: 'bg-secondary text-secondary-foreground hover:bg-secondary/80 active:bg-secondary/70',
         outline:
-          'border border-outline-gray-2 bg-surface-base text-ink-gray-8 hover:border-outline-gray-3 active:border-outline-gray-3 active:bg-surface-gray-4',
-        ghost: 'bg-transparent text-ink-gray-8 hover:bg-surface-gray-3 active:bg-surface-gray-4',
-        danger: 'bg-surface-red-7 text-ink-base hover:bg-surface-red-8 active:bg-surface-red-9',
+          'border border-border bg-background hover:bg-accent hover:text-accent-foreground',
+        ghost: 'bg-transparent hover:bg-accent hover:text-accent-foreground',
+        danger: 'bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/80',
       },
       size: {
         sm: 'h-7 px-2',
         md: 'h-8 px-2.5',
-        lg: 'h-10 px-3 text-lg',
+        lg: 'h-10 px-4 text-base',
       },
     },
     defaultVariants: { variant: 'subtle', size: 'sm' },

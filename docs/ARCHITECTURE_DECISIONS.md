@@ -276,3 +276,20 @@ linters.
 Cost: CI no longer catches a broken Python API, a failing patch or a broken login flow. The
 tests themselves are still in `crm/tests` and `e2e/`, so run them on a local bench before
 merging backend changes, and before cutover.
+
+---
+
+## ADR-017 — Our own theme, no frappe-ui
+
+**Status:** Accepted (project owner's decision)
+
+The Next.js app doesn't use frappe-ui in any form: not the package, and not its design
+tokens or class names. Components are Radix and shadcn/ui, and the theme is
+`frontend-next/src/styles/theme.css`.
+
+Still shared with the Vue app, because these are behaviour and not styling: the saved
+light/dark choice (`theme` in `localStorage`), and the `refetch_resource` cache keys the
+backend may send.
+
+Cost: the two apps look different while both are live. The Vue app keeps frappe-ui until
+it's removed at cutover.

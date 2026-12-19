@@ -45,13 +45,13 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex h-9 w-full min-w-0 items-center rounded-4 pl-1 text-left transition hover:bg-surface-gray-2"
+          className="flex h-9 w-full min-w-0 items-center rounded-md pl-1 text-left transition hover:bg-sidebar-accent"
           aria-label={user.full_name}
         >
           <Avatar image={user.user_image} label={user.full_name} size="md" />
           <span
             className={cn(
-              'min-w-0 truncate text-sm text-ink-gray-8 transition-all ease-in-out',
+              'min-w-0 truncate text-sm transition-all ease-in-out',
               collapsed ? 'ml-0 w-0 overflow-hidden opacity-0' : 'ml-2 w-auto opacity-100',
             )}
           >
@@ -64,8 +64,8 @@ export function UserMenu({ collapsed }: { collapsed: boolean }) {
         <DropdownMenuLabel className="flex items-center gap-2">
           <Avatar image={user.user_image} label={user.full_name} size="xl" />
           <div className="flex min-w-0 flex-col gap-0.5">
-            <div className="truncate text-sm font-semibold text-ink-gray-9">{user.full_name}</div>
-            <div className="truncate text-xs text-ink-gray-5">{user.email || user.name}</div>
+            <div className="truncate text-sm font-semibold">{user.full_name}</div>
+            <div className="truncate text-xs text-muted-foreground">{user.email || user.name}</div>
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />

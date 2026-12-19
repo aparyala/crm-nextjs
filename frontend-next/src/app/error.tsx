@@ -12,14 +12,14 @@ import { Button } from '@/components/ui/button'
 export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
   const digest = error instanceof Error ? (error as Error & { digest?: string }).digest : undefined
   return (
-    <div className="grid h-screen place-items-center bg-surface-base px-4 text-center">
+    <div className="grid h-screen place-items-center bg-background px-4 text-center">
       <div className="flex max-w-md flex-col items-center gap-3">
-        <CircleX className="size-12 text-ink-red-4" aria-hidden="true" />
-        <h1 className="text-2xl font-semibold text-ink-gray-8">Something went wrong</h1>
-        <p className="text-p-base text-ink-gray-5">
+        <CircleX className="size-12 text-destructive" aria-hidden="true" />
+        <h1 className="text-2xl font-semibold">Something went wrong</h1>
+        <p className="text-sm text-muted-foreground">
           The CRM could not be loaded. The server may be restarting; please try again in a moment.
         </p>
-        {digest && <p className="text-xs text-ink-gray-4">Reference: {digest}</p>}
+        {digest && <p className="text-xs text-muted-foreground">Reference: {digest}</p>}
         <Button variant="solid" size="md" onClick={() => retry()}>
           Try again
         </Button>
