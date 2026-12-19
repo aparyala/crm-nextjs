@@ -260,3 +260,19 @@ today, to avoid remounting forms in the middle of an edit.
   store (ADR-008), seeded from the doc query, because scripts mutate it directly. Saving
   writes it back through a mutation and updates the query cache.
 - Mutations invalidate the matching list and doc keys. Realtime events do the same.
+
+---
+
+## ADR-016 — No bench-based tests in CI
+
+**Status:** Accepted (project owner's decision)
+
+Removed the workflows that set up a Frappe bench: Server, Migration and UI Tests
+(Playwright), with the actions and helper files only they used.
+
+What CI still runs: lint, typecheck, unit tests and build for both frontends, and the
+linters.
+
+Cost: CI no longer catches a broken Python API, a failing patch or a broken login flow. The
+tests themselves are still in `crm/tests` and `e2e/`, so run them on a local bench before
+merging backend changes, and before cutover.

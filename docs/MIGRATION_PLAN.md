@@ -68,7 +68,8 @@ Playwright specs passing **against a real bench**, and the feature matrix update
   invalidation registry).
 - Port the pure utils from `frontend/src/utils` with their Vitest tests.
 - Docker: add a `frontend-next` service and nginx config for the coexistence routing.
-- CI: lint, typecheck, unit tests, build for `frontend-next/`.
+- CI: lint, typecheck, unit tests, build for `frontend-next/`. The bench-based workflows
+  were removed (ADR-016), so run the Python and Playwright tests on a local bench.
 
 **Exit:** a logged-in user opens `/crm-next`, sees the shell with the sidebar and their
 name, a non-CRM user gets Not Permitted, a guest gets sent to `/login`. Tests for each.
