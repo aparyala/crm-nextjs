@@ -15,6 +15,9 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/crm-next'
  */
 const frappeDevUrl = process.env.FRAPPE_DEV_URL?.replace(/\/+$/, '')
 
+/** The Vue app, which serves first-run setup and the pages not migrated yet. */
+const vueAppBase = process.env.NEXT_PUBLIC_VUE_APP_BASE ?? '/crm'
+
 /** Frappe paths the browser calls directly (same origin, see ADR-003). */
 const frappePaths = [
   '/api/:path*',
@@ -24,6 +27,8 @@ const frappePaths = [
   '/login',
   '/update-password',
   '/app/:path*',
+  // Not at cutover, when this app takes over the Vue app's path.
+  ...(vueAppBase === basePath ? [] : [vueAppBase, `${vueAppBase}/:path*`]),
 ]
 
 const securityHeaders = [

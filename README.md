@@ -163,25 +163,27 @@ The script will set up a production-ready instance of Frappe CRM with all the ne
 
 You need Docker, docker-compose and git setup on your machine. Refer [Docker documentation](https://docs.docker.com/). After that, follow below steps:
 
-**Step 1**: Setup folder and download the required files
+**Step 1**: Clone this repo
 
-    mkdir frappe-crm
-    cd frappe-crm
-
-    # Download the docker-compose file
-    wget -O docker-compose.yml https://raw.githubusercontent.com/frappe/crm/develop/docker/docker-compose.yml
-
-    # Download the setup script
-    wget -O init.sh https://raw.githubusercontent.com/frappe/crm/develop/docker/init.sh
+    git clone https://github.com/aparyala/crm-nextjs.git crm
+    cd crm/docker
 
 **Step 2**: Run the container and daemonize it
 
     docker compose up -d
 
+The first start sets up Frappe 16. Keep about 20 GB of disk space free; it can take an hour on a slow connection. Follow it with `docker compose logs -f frappe`.
+
 **Step 3**: The site [http://crm.localhost:8000/crm](http://crm.localhost:8000/crm) should now be available. The default credentials are:
 
 -   Username: Administrator
 -   Password: admin
+
+The container runs the last **commit** on the branch you have checked out, not uncommitted changes. After new commits, run `docker compose restart frappe` to update it.
+
+To run the new Next.js frontend as well, use `docker compose --profile next up -d` and open [http://localhost:3000/crm-next](http://localhost:3000/crm-next).
+
+The site lives inside the `frappe` container: removing or recreating that container starts again with an empty site.
 
 ## Learn and connect
 

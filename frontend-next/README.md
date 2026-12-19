@@ -20,7 +20,7 @@ yarn dev                     # http://localhost:3000/crm-next
 
 `yarn dev` forwards `/api`, `/login`, `/files` and friends to `FRAPPE_DEV_URL`, so
 log in through http://localhost:3000/login. With Docker:
-`docker compose --profile next up` from `docker/`.
+`docker compose --profile next up` from `docker/`. That backend runs this repo's last commit.
 
 ## Checks
 
