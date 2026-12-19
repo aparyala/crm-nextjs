@@ -9,7 +9,6 @@ on:
             - "**.csv"
             - "**.po"
             - "**.pot"
-            - ".github/workflows/server-tests.yml"
             - ".github/workflows/builds.yml"
     schedule:
         # Run every day at midnight UTC / 5:30 IST

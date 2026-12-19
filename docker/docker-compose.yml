@@ -12,6 +12,11 @@ services:
       MYSQL_ROOT_PASSWORD: 123
     volumes:
       - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "127.0.0.1", "-uroot", "-p123", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
 
   redis:
     image: redis:alpine
@@ -23,10 +28,39 @@ services:
       - SHELL=/bin/bash
     working_dir: /home/frappe
     volumes:
-      - .:/workspace
+      - .:/workspace:ro
+      # init.sh clones the CRM from here, so the bench runs this repo's code.
+      - ../.git:/repo/crm/.git:ro
     ports:
       - 8000:8000
       - 9000:9000
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # The Next.js frontend in development (docs/MIGRATION_PLAN.md). Opt-in, so a plain
+  # `docker compose up` is unchanged:  docker compose --profile next up
+  # Then open http://localhost:3000/crm-next. Requests to /api, /login, /files...
+  # are forwarded to the frappe service.
+  frontend-next:
+    image: node:24-alpine
+    profiles: ["next"]
+    working_dir: /app
+    command: sh -c "yarn install --frozen-lockfile --network-timeout 600000 && yarn dev --hostname 0.0.0.0"
+    environment:
+      - FRAPPE_DEV_URL=http://frappe:8000
+      - FRAPPE_INTERNAL_URL=http://frappe:8000
+      - FRAPPE_SITE_NAME=crm.localhost
+    volumes:
+      - ../frontend-next:/app
+      - frontend-next-modules:/app/node_modules
+    ports:
+      - 3000:3000
+    depends_on:
+      - frappe
 
 volumes:
   mariadb-data:
+  frontend-next-modules:

@@ -41,16 +41,9 @@ def redirect_to_set_password():
 	expires. Invited users are already routed here by `accept_invitation`; this
 	covers everyone else, on the same page.
 	"""
-	from frappe.core.doctype.user.user import needs_password_setup
-
-	if not needs_password_setup() or will_see_guided_setup():
+	link = get_set_password_link()
+	if not link:
 		return
-
-	user = frappe.get_doc("User", frappe.session.user)
-	link = user._reset_password()
-
-	# this is a GET request, which is rolled back unless a commit is requested
-	frappe.local.flags.commit = True
 
 	frappe.local.flags.redirect_location = link
 
@@ -60,6 +53,26 @@ def redirect_to_set_password():
 	redirect = frappe.Redirect()
 	redirect.http_status_code = 302
 	raise redirect
+
+
+def get_set_password_link() -> str | None:
+	"""The set password link for a user who has no password of their own, else None.
+
+	Shared by the /crm page (which redirects to it) and `crm.api.session.get_boot`
+	(which returns it for the Next.js frontend to redirect to).
+	"""
+	from frappe.core.doctype.user.user import needs_password_setup
+
+	if not needs_password_setup() or will_see_guided_setup():
+		return None
+
+	user = frappe.get_doc("User", frappe.session.user)
+	link = user._reset_password()
+
+	# this is a GET request, which is rolled back unless a commit is requested
+	frappe.local.flags.commit = True
+
+	return link
 
 
 def will_see_guided_setup() -> bool:

@@ -1,0 +1,48 @@
+name: Frontend (Next.js)
+
+on:
+    pull_request:
+        paths:
+            - "frontend-next/**"
+            - ".github/workflows/frontend-next-tests.yml"
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    frontend-next:
+        name: Lint, Typecheck, Test & Build
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        defaults:
+            run:
+                working-directory: frontend-next
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: "24"
+                  cache: yarn
+                  cache-dependency-path: frontend-next/yarn.lock
+
+            - name: Install dependencies
+              run: yarn install --frozen-lockfile
+
+            - name: ESLint
+              run: yarn lint
+
+            - name: Typecheck
+              if: success() || failure()
+              run: yarn typecheck
+
+            - name: Unit tests
+              if: success() || failure()
+              run: yarn test:run
+
+            - name: Build
+              if: success() || failure()
+              run: yarn build
